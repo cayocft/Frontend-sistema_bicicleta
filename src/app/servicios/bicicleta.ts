@@ -24,5 +24,27 @@ export class Bicicleta {
     return this.http.get<BicicletaModel[]>(`${this.apiUrl}/estudiante/${rut}`);
   }
 
+  /** 🔹 Registrar una nueva bicicleta (por RUT de estudiante) */
+  registrarBicicleta(data: {
+    rut: string;
+    marca: string;
+    modelo?: string;
+    color: string;
+    estacionamiento: string;
+  }): Observable<any> {
+    return this.http.post(`${this.apiUrl}/registrar`, data);
+  }
+
+  /** Listar todas las bicicletas */
+
+  listarBicicletas(): Observable<BicicletaModel[]> {
+    return this.http.get<BicicletaModel[]>(`${this.apiUrl}/listar`);
+  }
+
+  /**  Eliminar bicicleta por ID */
+
+  eliminarBicicleta(id: string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
 
 }

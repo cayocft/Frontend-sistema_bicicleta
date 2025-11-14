@@ -4,6 +4,8 @@ import { EstudiantesListar } from './componentes/estudiantes-listar/estudiantes-
 import { BuscarPorRut } from './componentes/buscar-por-rut/buscar-por-rut';
 import { BuscarBicicletasPorRut } from './componentes/buscar-bicicletas-por-rut/buscar-bicicletas-por-rut';
 import { Inicio } from './componentes/inicio/inicio';
+import { BicicletaListar } from './componentes/bicicleta-listar/bicicleta-listar';
+import { BicicletaCrear } from './componentes/bicicleta-crear/bicicleta-crear';
 
 export const routes: Routes = [
     {
@@ -25,5 +27,13 @@ export const routes: Routes = [
     {
         path: "buscar-bicicleta-por-rut",
         component: BuscarBicicletasPorRut
+    },
+    {
+        path: "bicicleta-listar",
+        component: BicicletaListar
+    },
+    {
+        path: "bicicleta-crear",
+        component: BicicletaCrear
     }
 ];
