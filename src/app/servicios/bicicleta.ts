@@ -10,6 +10,7 @@ export interface BicicletaModel {
   color: string;
   estacionamiento: string;
   fechaRegistro: Date;
+  identificador: string;
 }
 
 @Injectable({
@@ -17,7 +18,8 @@ export interface BicicletaModel {
 })
 export class Bicicleta {
   
-  private apiUrl = 'https://backend-registroformulario.onrender.com/api-backend-prueba/bicicleta'; //Esta es la ruta del backend y /estudiante es el servicio disponible especialmente para estudiante. Ver documentación
+  //private apiUrl = 'https://backend-registroformulario.onrender.com/api-backend-prueba/bicicleta'; //Esta es la ruta del backend y /estudiante es el servicio disponible especialmente para estudiante. Ver documentación
+  private apiUrl = 'http://localhost:3000/api-backend-prueba/bicicleta';
   private http = inject(HttpClient);
 
   getBicicletaPorEstudianteRut(rut:string): Observable<BicicletaModel[]> {

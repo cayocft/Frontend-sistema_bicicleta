@@ -5,6 +5,9 @@ import { RouterModule } from '@angular/router';
 import { Estudiante, EstudianteModel } from '../../servicios/estudiante';
 import { Bicicleta, BicicletaModel } from '../../servicios/bicicleta';
 
+//Para capturar por URL
+import { ActivatedRoute } from '@angular/router';
+
 @Component({
   selector: 'app-bicicleta-crear',
   imports: [ReactiveFormsModule, CommonModule, RouterModule],
@@ -16,6 +19,11 @@ export class BicicletaCrear {
   // Inyección de servicios
   private estudianteService = inject(Estudiante);
   private bicicletaService = inject(Bicicleta);
+  private route = inject(ActivatedRoute);
+
+  //Variables para capturar valores por URL
+  paramIdentificador: string | null = null;
+  paramEstacionamiento: string | null = null;
 
   // Variables de control
   mensaje = '';
@@ -42,12 +50,35 @@ export class BicicletaCrear {
     marca: new FormControl<string>('', Validators.required),
     modelo: new FormControl<string>(''),
     color: new FormControl<string>('', Validators.required),
-    estacionamiento: new FormControl<string>('', Validators.required)
+    estacionamiento: new FormControl<string>('', Validators.required),
+    identificador: new FormControl<string>('', Validators.required)
   });
 
   // ======================
   //  FLUJO PRINCIPAL
   // ======================
+
+  //NgOnInit el cual se activará al visitar el 
+  //componente para capturar los valores por URL
+
+  ngOnInit() {
+    const params = this.route.snapshot.params;
+
+    this.paramIdentificador = params['identificador'] ?? null;
+    this.paramEstacionamiento = params['estacionamiento'] ?? null;
+
+    console.log(this.paramEstacionamiento)
+    console.log(this.paramIdentificador)
+    // Si viene estacionamiento precargarlo
+    // Si vienen ambos parámetros, saltamos directamente al paso de registro
+    if (this.paramIdentificador) {
+      this.bicicletaForm.patchValue({ identificador: this.paramIdentificador });
+    }
+
+    if (this.paramEstacionamiento) {
+      this.bicicletaForm.patchValue({ estacionamiento: this.paramEstacionamiento });
+    }
+  }
 
   buscarEstudiante() {
     const rut = this.rutForm.value.rut?.trim();
@@ -122,7 +153,8 @@ export class BicicletaCrear {
       marca: bici.marca,
       modelo: bici.modelo,
       color: bici.color,
-      estacionamiento: ''
+      identificador: this.paramIdentificador ?? null,
+      estacionamiento: this.paramEstacionamiento ?? this.bicicletaForm.value.estacionamiento
     });
   }
   
@@ -133,6 +165,10 @@ export class BicicletaCrear {
   registrarNuevaBicicleta() {
     this.bicicletaSeleccionada = null;
     this.bicicletaForm.reset();
+    this.bicicletaForm.patchValue({
+      identificador: this.paramIdentificador ?? '',
+      estacionamiento: this.paramEstacionamiento ?? ''
+    });
     this.pasoActual = 'registrarBicicleta';
   }
 
@@ -164,15 +200,21 @@ export class BicicletaCrear {
 
     const bicicleta: any = {
       rut: this.estudianteEncontrado.rut,
-      ...this.bicicletaForm.value
+      ...this.bicicletaForm.value,
+      identificador: this.paramIdentificador ?? null,
+      estacionamiento: this.paramEstacionamiento ?? this.bicicletaForm.value.estacionamiento
     };
 
     this.bicicletaService.registrarBicicleta(bicicleta).subscribe({
-      next: () => {
+      next: (data) => {
+        console.log(data)
         this.mensaje = '✅ Bicicleta registrada correctamente.';
         this.reiniciarFlujo();
       },
-      error: () => (this.mensaje = '❌ Error al registrar bicicleta.')
+      error: (err) => {
+        this.mensaje = '❌ Error al registrar bicicleta. '+err.error.message
+        console.log(err.error.message)
+      }
     });
   }
 

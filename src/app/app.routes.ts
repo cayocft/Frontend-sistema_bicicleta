@@ -35,5 +35,9 @@ export const routes: Routes = [
     {
         path: "bicicleta-crear",
         component: BicicletaCrear
+    },
+    {
+        path: "bicicleta-crear/:identificador/:estacionamiento",
+        component: BicicletaCrear
     }
 ];
